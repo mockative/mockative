@@ -14,13 +14,21 @@ internal fun verifyNoUnmetExpectations(receiver: Any) {
 }
 
 internal fun <R> verify(block: () -> R): Verification {
-    val (mock, invocation) = MockState.record(block)
-    val expectation = invocation.toExpectation()
-    return Verification(mock, expectation)
+    try {
+        val (mock, invocation) = MockState.record(block)
+        val expectation = invocation.toExpectation()
+        return Verification(mock, expectation)
+    } finally {
+        Matchers.clear()
+    }
 }
 
 internal suspend fun <R> coVerify(block: suspend () -> R): Verification {
-    val (mock, invocation) = MockState.record(block)
-    val expectation = invocation.toExpectation()
-    return Verification(mock, expectation)
+    try {
+        val (mock, invocation) = MockState.record(block)
+        val expectation = invocation.toExpectation()
+        return Verification(mock, expectation)
+    } finally {
+        Matchers.clear()
+    }
 }
